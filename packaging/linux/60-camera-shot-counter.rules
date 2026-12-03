@@ -1,0 +1,5 @@
+# Lets the logged-in user open USB cameras (Still Image / PTP class) without root.
+# Only needed where libgphoto2's own udev rules are not installed. Install with:
+#   sudo install -m 644 packaging/linux/60-camera-shot-counter.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload && sudo udevadm trigger
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{ID_USB_INTERFACES}=="*:060101:*", TAG+="uaccess"

@@ -1,0 +1,11 @@
+# Canon PowerShot G3 (DIGIC, 2002).
+# In PTP mode it reports no device properties and keeps no readable shutter counter,
+# so the count is estimated from the continuous file numbering. The camera opens a new
+# folder every 100 files (119CANON holds 1901-2000), which also reveals wrap-arounds.
+name = "Canon PowerShot G3"
+usb = ["04a9:306f"]
+models = ["Canon PowerShot G3"]
+
+[[method]]
+type = "file_numbering"
+files_per_folder = 100

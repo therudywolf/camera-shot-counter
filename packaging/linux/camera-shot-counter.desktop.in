@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Camera Shot Counter
+Name[ru]=Счётчик кадров
+GenericName=Camera shutter count
+GenericName[ru]=Пробег затвора камеры
+Comment=Shutter count of cameras connected over USB
+Comment[ru]=Пробег затвора камер, подключённых по USB
+Exec="@EXEC@"
+Icon=camera-shot-counter
+Terminal=false
+Categories=Graphics;Photography;
+Keywords=camera;shutter;count;canon;камера;затвор;пробег;
+StartupWMClass=Camera-shot-counter

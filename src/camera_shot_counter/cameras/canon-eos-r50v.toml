@@ -1,0 +1,15 @@
+# Canon EOS R50 V (DIGIC X, 2025).
+# The camera sends EOS_ShutterReleaseCounter (0xD167) in its event stream as a 16-byte
+# struct [size, flag, low, high]: a 1000-shot range, not an exact number.
+name = "Canon EOS R50 V"
+usb = ["04a9:3320"]
+models = ["Canon EOS R50 V"]
+
+[[method]]
+type = "canon_eos_event"
+property = 0xD167
+format = "range"
+note = "Камера сообщает пробег с шагом 1000 кадров; точное число знает только сервис Canon."
+
+[[method]]
+type = "file_numbering"

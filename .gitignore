@@ -1,0 +1,46 @@
+# Secrets and local config: never in git
+.env
+.env.*
+!.env.example
+config.json
+settings.json
+secrets.*
+!secrets.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.kdbx
+credentials*.json
+
+# Camera dumps from `camera-shot-counter --dump`: they hold the serial number and the nickname
+dumps/
+*_log.json
+*.bin
+!tests/fixtures/*.bin
+
+# Logs, backups, scratch
+*.log
+*.bak
+*.tmp
+*.swp
+*~
+
+# Python and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,13 @@
+title = "therudywolf gitleaks"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Example files and this config"
+paths = [
+  '''\.env\.example$''',
+  '''\.env\..*\.example$''',
+  '''secrets\.h\.example$''',
+  '''\.gitleaks\.toml$''',
+]
