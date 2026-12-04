@@ -117,7 +117,7 @@ def file_numbering(session: Session, info: DeviceInfo, params: dict) -> Reading:
     return Reading('estimate', total, None, 'files', 'file_numbering',
                    params.get('note') or FILE_NUMBERING_NOTE,
                    {'Последний файл': f'{folder_name}/{name}' if folder_name else name,
-                    'Файлов на карте': str(len(files)), 'Из них видео': str(videos)})
+                    'Файлов на карте сейчас': str(len(files)), 'Из них видео': str(videos)})
 
 
 METHODS = {

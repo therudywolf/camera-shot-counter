@@ -89,6 +89,8 @@ class App:
         tk.Label(self.root, text='Подключите камеру по USB, включите её и нажмите «Обновить».',
                  font=self.fonts['body'], bg=c['bg'], fg=c['muted']).pack(anchor='w', padx=24)
 
+        # Keeps the window as wide as the text column even with no cards, so the header never gets cramped.
+        tk.Frame(self.root, width=self.wrap + 48, height=0, bg=c['bg']).pack()
         self.cards = tk.Frame(self.root, bg=c['bg'])
         self.cards.pack(fill='both', expand=True, padx=24, pady=12)
         self.status = tk.Label(self.root, text=self.status_text, bg=c['bg'], fg=c['muted'], anchor='w',
