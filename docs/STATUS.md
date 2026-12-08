@@ -1,47 +1,37 @@
-# STATUS
+# Status
 
-Обновлено 03.12.2026.
+Updated 2026-12-08. Current version: 0.1.1. Changes: [CHANGELOG.md](../CHANGELOG.md).
 
-## Что это
+## What works
 
-camera-shot-counter (версия 0.1.0): программа (Python 3.11+, Tk) для чтения пробега затвора камер по USB через PTP. Linux и Windows, окно и консольный режим (`--cli`, `--json`, `--dump`). Профили камер: Canon EOS R50 V (свойство `0xD167`, диапазон с шагом 1000), Canon PowerShot G3 (оценка по нумерации файлов), другие Canon EOS и любые PTP-камеры (оценка). Ветка `main`. Лицензия PolyForm Noncommercial 1.0.0: source-available, не open source. README на английском и русском, интерфейс на русском.
+- Reads the shutter count of a camera over USB (PTP), read-only: the camera is not changed and no shot is taken.
+- Window (Tk, light and dark theme) and console mode (`--cli`, `--json`, `--dump`). The interface is in Russian.
+- Linux (installer with a udev rule) and Windows (`CameraShotCounter.exe` built by GitHub Actions; WPD link with a WinUSB fallback).
+- Camera profiles are TOML files; see [adding-a-camera.md](adding-a-camera.md).
 
-История репозитория собрана заново перед открытием: один коммит, прежняя история хранится только в приватном бандле.
+## Cameras
 
-## Что проверено (03.12.2026)
+| Camera | Method | Result |
+|---|---|---|
+| Canon EOS R50 V | property `0xD167` | a range in steps of 1000 |
+| Canon PowerShot G3 | continuous file numbering on the card | an estimate |
+| Other Canon EOS | `0xD167`, if the camera sends it | depends on the camera |
+| Any PTP camera | file numbering on the card | an estimate |
 
-| Проверка | Результат |
-|---|---|
-| `pytest`, Windows 11, Python 3.12 | 73 passed, 0,3 с |
-| `pytest`, Linux (WSL, Ubuntu 26.04, Python 3.14) | 73 passed, 0,7 с |
-| GitHub Actions, workflow `build` на PR | `pytest` на Ubuntu и Windows (Python 3.12) и сборка `CameraShotCounter.exe` через PyInstaller с новым `pyproject.toml`: зелёные |
-| `pip install -e ".[dev]"` с новым `pyproject.toml` (setuptools 77+) | собирается; в метаданных `License-Expression: PolyForm-Noncommercial-1.0.0` и файлы `LICENSE`, `NOTICE` |
-| gitleaks 8.30.1 | дерево и вся история (`--log-opts=--all`): 0 находок |
-| ручной проход по всем коммитам, файлам и бинарным фикстурам | в `tests/fixtures/r50v_getevent_initial.bin` нашлось имя камеры (nickname) владельца в двух местах, а также часы камеры (дата съёмки дампа и часовой пояс); имя заменено нейтральным той же длины, оба значения времени равны 2026-01-01 00:00 UTC, тесты их не читают. Серийный номер в `r50v_deviceinfo.bin` затёрт (нули). Других читаемых строк (ASCII и UTF-16) в обеих фикстурах нет, кроме названий стилей изображения, `IMG_` и `CANON`; владелец, артист и копирайт камеры пусты. Пробег `[12000, 13000]` оставлен: это пример диапазона и значение, которое проверяют тесты (по нему камеру не опознать) |
-| релиз `v0.1.0` | `CameraShotCounter.exe` (15 МБ, собран Actions) распакован статически, не запускался: имён, почт, путей `C:\Users` владельца нет |
-| лицензия | `LICENSE` побайтово совпадает с текстом PolyForm Noncommercial 1.0.0 из репо polyform-licenses (тег 1.0.0), `NOTICE` с Required Notice. Код авторский (все коммиты владельца). В `.exe` входят PyUSB (BSD), libusb (LGPL-2.1+, без изменений, замена возможна), comtypes (MIT), CPython и Tcl/Tk; загрузчик PyInstaller с исключением (`THIRD_PARTY_NOTICES.md`). GUID и константы Windows взяты из заголовков SDK; порядок вызовов WPD повторяет примеры Microsoft и проект digiCamControl (лицензия «Other», код не копировался, по пометке в `transport_wpd.py`) |
-| README против кода | каждое утверждение сверено с кодом: таблица камер и способов, параметры командной строки, поведение установщика (`--pin`, udev, отключение от «Файлов»), нет сетевых вызовов, место `settings.json` |
+The R50 V decoding is tested against recorded answers of a real camera (`tests/fixtures`, personal fields scrubbed). The G3 and generic paths are estimates by design: such cameras have no counter.
 
-Не проверено: Windows с настоящей камерой (WPD и запасной путь WinUSB: README так и пишет), Linux с настоящей камерой на этой проверке, macOS, запуск собранного `.exe` (его собирает workflow `build`, сборка проходит).
+## Checks
 
-## Данные и секреты вне git
+- `pytest`: 73 tests on Linux and Windows (Python 3.12), run by the `build` workflow on every pull request together with the PyInstaller build of the exe.
+- gitleaks over the tree and the whole history: no findings.
 
-Дампы `--dump` (`*_log.json` и `.bin`: серийный номер и имя камеры) в `.gitignore`, как и `dumps/`; настройки окна `settings.json` лежат в профиле пользователя, не в репо. Секретов в репо нет.
+## Limits
 
-## Чек-лист публикации
+- The Windows path has not been tried on a real machine with a camera. If it fails, run `CameraShotCounter.exe --cli` in a console and keep the output.
+- macOS is not supported or tested.
+- What exactly the camera counts (mechanical shutter or every release) is not documented by Canon; the file-numbering estimate is distorted by a numbering reset or by a card with files under high numbers.
+- The exe is not code-signed, so SmartScreen or an antivirus may warn.
 
-- [x] gitleaks по дереву и всей истории: 0 находок
-- [x] ручной проход по истории, дереву и бинарным фикстурам; серийный номер и имя камеры в фикстурах затёрты
-- [x] `.gitignore`, `.gitleaks.toml`, `.pre-commit-config.yaml`, `SECURITY.md`
-- [x] `pytest` на Windows и Linux (73), сборка пакета
-- [x] README на английском и русском, `docs/adding-a-camera.md` на английском и русском: утверждения сверены с кодом
-- [x] лицензия: `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, `pyproject.toml`
-- [x] `CHANGELOG.md`
-- [x] описание и topics на GitHub на английском
-- [x] история репо собрана заново: один коммит без прежних; личные данные первых коммитов и тега остались только в приватном бандле
-- [ ] релиз: выпустить из нового тега `v0.1.0` (workflow сам собирает `.exe` и прикладывает его к релизу)
-- [ ] при открытии: secret scanning, push protection и private vulnerability reporting (включаются на публичном репо), проверить зелёный `build` на `main`
+## Data outside git
 
-## Прежние имена
-
-Репо не переименовывалось. Название в интерфейсе и README: «Счётчик кадров» (Camera Shot Counter).
+Camera dumps (`dumps/`, `*_log.json`, `*.bin`) hold the serial number, nickname and clock of the camera and are ignored by git. Window settings (`settings.json`) live in the user profile, not in the repository.
